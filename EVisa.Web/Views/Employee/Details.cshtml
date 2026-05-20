@@ -1,0 +1,72 @@
+﻿@model EVisa.Domain.Entities.Employee
+
+@{
+    ViewData["Title"] = "Employee Details";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+
+        <div class="card shadow-sm border-0">
+
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">Employee Details</h4>
+            </div>
+
+            <div class="card-body">
+
+                <table class="table table-bordered">
+                    <tr>
+                        <th>Employee ID</th>
+                        <td>@Model.EmployeeId</td>
+                    </tr>
+
+                    <tr>
+                        <th>Full Name</th>
+                        <td>@Model.FirstName @Model.LastName</td>
+                    </tr>
+
+                    <tr>
+                        <th>Email</th>
+                        <td>@Model.Email</td>
+                    </tr>
+
+                    <tr>
+                        <th>Phone</th>
+                        <td>@Model.Phone</td>
+                    </tr>
+
+                    <tr>
+                        <th>Country</th>
+                        <td>@Model.Country</td>
+                    </tr>
+
+                    <tr>
+                        <th>Department</th>
+                        <td>@Model.Department</td>
+                    </tr>
+
+                    <tr>
+                        <th>Designation</th>
+                        <td>@Model.Designation</td>
+                    </tr>
+                </table>
+
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        Back To List
+                    </a>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@Model.EmployeeId"
+                       class="btn btn-warning">
+                        Edit Employee
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>

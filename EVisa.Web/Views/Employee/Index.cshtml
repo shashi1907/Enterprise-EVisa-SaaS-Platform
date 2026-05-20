@@ -1,0 +1,92 @@
+﻿@model List<EVisa.Domain.Entities.Employee>
+
+@{
+    ViewData["Title"] = "Employee List";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold">Employee Management</h2>
+        <p class="text-muted">
+            Manage employees for Enterprise Smart E-Visa Platform
+        </p>
+    </div>
+
+    <a asp-controller="Employee"
+       asp-action="Create"
+       class="btn btn-primary">
+        Add New Employee
+    </a>
+</div>
+
+
+
+<form asp-action="Index"
+      method="get"
+      class="card card-body shadow-sm mb-4">
+    <div class="input-group">
+        <input type="text"
+               name="searchText"
+               value="@ViewBag.SearchText"
+               class="form-control"
+               placeholder="Search by name, email, department or designation" />
+
+        <button type="submit" class="btn btn-primary">
+            Search
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Clear
+        </a>
+    </div>
+</form>
+
+<table class="table table-hover table-bordered align-middle shadow-sm">
+    <thead>
+        <tr>
+            <th>Employee Id</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Country</th>
+            <th>Department</th>
+            <th>Designation</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var employee in Model)
+        {
+            <tr>
+                <td>@employee.EmployeeId</td>
+                <td>@employee.FirstName @employee.LastName</td>
+                <td>@employee.Email</td>
+                <td>@employee.Phone</td>
+                <td>@employee.Country</td>
+                <td>@employee.Department</td>
+                <td>@employee.Designation</td>
+
+                <td>
+                    <a asp-action="Details"
+                       asp-route-id="@employee.EmployeeId"
+                       class="btn btn-info btn-sm">
+                        Details
+                    </a>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@employee.EmployeeId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@employee.EmployeeId"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

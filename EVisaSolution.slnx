@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+  </Folder>
+  <Project Path="EVisa.Application/EVisa.Application.csproj" />
+  <Project Path="EVisa.Domain/EVisa.Domain.csproj" />
+  <Project Path="EVisa.Persistence/EVisa.Persistence.csproj" />
+  <Project Path="EVisa.Shared/EVisa.Shared.csproj" />
+  <Project Path="EVisa.Web/EVisa.Web.csproj" />
+</Solution>

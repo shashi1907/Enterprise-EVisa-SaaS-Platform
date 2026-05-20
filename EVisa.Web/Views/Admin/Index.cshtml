@@ -1,0 +1,95 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold">Admin Dashboard</h2>
+        <p class="text-muted">Enterprise Smart E-Visa & Workforce Mobility Platform</p>
+    </div>
+
+    <a asp-controller="Employee" asp-action="Index" class="btn btn-primary">
+        Manage Employees
+    </a>
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 bg-primary text-white">
+            <div class="card-body">
+                <h6>Total Employees</h6>
+                <h2 class="fw-bold">@ViewBag.TotalEmployees</h2>
+                <p class="mb-0">Registered employees</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 bg-success text-white">
+            <div class="card-body">
+                <h6>Total HR</h6>
+                <h2 class="fw-bold">@ViewBag.TotalHR</h2>
+                <p class="mb-0">HR users</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 bg-warning text-dark">
+            <div class="card-body">
+                <h6>Visa Requests</h6>
+                <h2 class="fw-bold">@ViewBag.TotalVisaRequests</h2>
+                <p class="mb-0">Pending and processed</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 bg-danger text-white">
+            <div class="card-body">
+                <h6>Countries</h6>
+                <h2 class="fw-bold">@ViewBag.TotalCountries</h2>
+                <p class="mb-0">Visa destinations</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row mt-5">
+
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-light fw-bold">
+                Quick Actions
+            </div>
+            <div class="card-body">
+                <a asp-controller="Employee" asp-action="Create" class="btn btn-outline-primary me-2">
+                    Add Employee
+                </a>
+
+                <a asp-controller="Employee" asp-action="Index" class="btn btn-outline-secondary">
+                    View Employees
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-light fw-bold">
+                Phase 1 Status
+            </div>
+            <div class="card-body">
+                <ul class="mb-0">
+                    <li>Authentication Completed</li>
+                    <li>Role-Based Authorization Completed</li>
+                    <li>Employee CRUD Completed</li>
+                    <li>Validation & Search Completed</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</div>
